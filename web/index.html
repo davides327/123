@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <base href="$FLUTTER_BASE_HREF">
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="description" content="伴隐小院 - 伴隐生态构建者，精品民宿预订平台">
+  <meta name="keywords" content="伴隐,生态,乡村民宿,创业平台,小院预订">
+  
+  <!-- iOS PWA 配置 -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="伴隐小院">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  
+  <!-- iOS 图标 -->
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+  <link rel="apple-touch-icon" sizes="152x152" href="icons/Icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/Icon-192.png">
+  <link rel="apple-touch-icon" sizes="167x167" href="icons/Icon-192.png">
+  
+  <!-- iOS 启动画面 -->
+  <meta name="apple-touch-fullscreen" content="yes">
+  
+  <!-- Safari 兼容性 -->
+  <meta name="safari-web-app-capable" content="yes">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="format-detection" content="email=no">
+  
+  <!-- 主题色 -->
+  <meta name="theme-color" content="#8B1E3F">
+  <meta name="msapplication-navbutton-color" content="#8B1E3F">
+  <meta name="msapplication-TileColor" content="#8B1E3F">
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="favicon.png"/>
+  
+  <title>伴隐小院 - 伴隐生态构建者</title>
+  <link rel="manifest" href="manifest.json">
+  
+  <style>
+    * {
+      -webkit-overflow-scrolling: touch;
+      -webkit-tap-highlight-color: transparent;
+    }
+    html, body {
+      overflow: hidden;
+      height: 100%;
+      touch-action: manipulation;
+    }
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #8B1E3F;
+      -webkit-text-size-adjust: 100%;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    }
+    
+    /* 加载动画 */
+    .loading {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      height: 100dvh;
+      flex-direction: column;
+      background: linear-gradient(135deg, #8B1E3F 0%, #5C1428 100%);
+    }
+    .loading-content {
+      text-align: center;
+      color: white;
+      padding: 20px;
+    }
+    .loading-logo {
+      width: 100px;
+      height: 100px;
+      background: white;
+      border-radius: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 24px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+      font-size: 48px;
+    }
+    .loading-spinner {
+      width: 40px;
+      height: 40px;
+      border: 3px solid rgba(255,255,255,0.3);
+      border-top: 3px solid #fff;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin: 0 auto 20px;
+    }
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    .loading-text {
+      font-size: 20px;
+      font-weight: 600;
+      opacity: 0.95;
+      letter-spacing: 2px;
+    }
+    .loading-sub {
+      font-size: 14px;
+      opacity: 0.7;
+      margin-top: 10px;
+    }
+    
+    /* 错误提示 */
+    .error-container {
+      padding: 40px 20px;
+      text-align: center;
+      background: #f5f7fa;
+      height: 100vh;
+      height: 100dvh;
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+    .error-icon {
+      font-size: 64px;
+      margin-bottom: 20px;
+    }
+    .error-title {
+      font-size: 20px;
+      color: #333;
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+    .error-desc {
+      font-size: 14px;
+      color: #666;
+      margin-bottom: 24px;
+      line-height: 1.6;
+    }
+    .retry-btn {
+      background: #8B1E3F;
+      color: white;
+      border: none;
+      padding: 14px 40px;
+      border-radius: 25px;
+      font-size: 16px;
+      cursor: pointer;
+      font-weight: 500;
+      box-shadow: 0 4px 15px rgba(139,30,63,0.3);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .retry-btn:active {
+      transform: scale(0.95);
+    }
+    
+    /* 安全区域适配 */
+    @supports (padding: env(safe-area-inset-top)) {
+      .loading-content {
+        padding-top: env(safe-area-inset-top);
+        padding-bottom: env(safe-area-inset-bottom);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="loading" id="loading">
+    <div class="loading-content">
+      <div class="loading-logo">🏡</div>
+      <div class="loading-spinner"></div>
+      <div class="loading-text">伴隐小院</div>
+      <div class="loading-sub">首次加载可能需要几秒钟</div>
+    </div>
+  </div>
+  
+  <div class="error-container" id="error">
+    <div class="error-icon">😢</div>
+    <div class="error-title">加载失败</div>
+    <div class="error-desc">请检查网络连接后重试</div>
+    <button class="retry-btn" onclick="location.reload()">重新加载</button>
+  </div>
+
+  <script>
+    // 注册 Service Worker
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function() {
+        navigator.serviceWorker.register('flutter_service_worker.js');
+      });
+    }
+    
+    // PWA 安装提示
+    let deferredPrompt;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+    });
+    
+    // iOS 独立模式检测
+    if (window.navigator.standalone === true) {
+      console.log('Running in standalone mode');
+    }
+    
+    // 监听 Flutter 加载完成
+    window.addEventListener('flutter_loaded', function() {
+      document.getElementById('loading').style.display = 'none';
+    });
+    
+    // 加载超时处理
+    setTimeout(function() {
+      // Flutter 应该已经加载完成
+    }, 15000);
+  </script>
+  <script src="flutter_bootstrap.js" async onerror="document.getElementById('loading').style.display='none';document.getElementById('error').style.display='flex'"></script>
+</body>
+</html>

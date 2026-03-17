@@ -1,0 +1,61 @@
+{
+    "name": "伴隐小院",
+    "short_name": "伴隐小院",
+    "start_url": ".",
+    "display": "standalone",
+    "background_color": "#8B1E3F",
+    "theme_color": "#8B1E3F",
+    "description": "伴隐小院 - 伴隐生态构建者，精品民宿预订平台",
+    "orientation": "portrait-primary",
+    "prefer_related_applications": false,
+    "categories": ["lifestyle", "travel", "shopping"],
+    "lang": "zh-CN",
+    "icons": [
+        {
+            "src": "icons/Icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png"
+        },
+        {
+            "src": "icons/Icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png"
+        },
+        {
+            "src": "icons/Icon-maskable-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "maskable"
+        },
+        {
+            "src": "icons/Icon-maskable-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "maskable"
+        }
+    ],
+    "screenshots": [
+        {
+            "src": "https://43.156.176.64:3000/screenshots/home.png",
+            "sizes": "1080x1920",
+            "type": "image/png",
+            "label": "首页"
+        }
+    ],
+    "shortcuts": [
+        {
+            "name": "全国小院",
+            "short_name": "小院",
+            "description": "浏览全国精品民宿",
+            "url": "/?tab=yards",
+            "icons": [{"src": "icons/Icon-192.png", "sizes": "192x192"}]
+        },
+        {
+            "name": "伴隐商城",
+            "short_name": "商城",
+            "description": "精选商品购物",
+            "url": "/?tab=mall",
+            "icons": [{"src": "icons/Icon-192.png", "sizes": "192x192"}]
+        }
+    ]
+}
