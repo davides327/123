@@ -27,3 +27,11 @@ lib/config/local.dart
 ios/Pods/
 ios/.symlinks/
 ios/build/
+
+*.apk
+build/
+.dart_tool/
+*.log
+
+*.tmp
+/tmp/
